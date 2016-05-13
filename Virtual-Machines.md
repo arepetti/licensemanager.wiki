@@ -5,9 +5,11 @@ Simplest check to detect you are running inside a virtual machine is to search f
 * In `Win32_ComputerSystem` match `Model` and `Manufacturer` against `(?i)(Hyper-V|Virtual Machine|VMware|VirtualBox)`.
 * In `Win32_VideoController` match `Name` against `(?i)Hyper-V`.
 
-Alternative is much more complex (unless you want to go with _hacky tricks_ checking, for example, USB legacy support) because each host has its own technique to be detected. Here I post two common techniques used to detect Virtual PC and WMWare hosts.
+# Host Specific Detection
 
-# VMWare
+Alternative host specific detection is much more complex (unless you want to go with _hacky tricks_ checking, for example, USB legacy support) because each host has its own technique to be detected but it's little bit more reliable.
+
+## VMWare
 
 VMWare uses `IN` instruction to handle guest to host communication. Normally this instruction is not available in user-mode and it throws an exception but VM handles it. If we catch the exception then we know we are not running under VMWare (or we are privileges to execute `IN` instruction). Second test to determine if we have privileges or we are running under WMWare is almost useless but that's _standard_ detect code and I write it here for completeness (we just check for an expected _string_ `VMXh` in `EBX` register, note we had to initialize some registers with required values.)
 
@@ -47,7 +49,7 @@ bool IsRunningInsideVmWare()
 }
 ```
 
-# Virtual PC
+## Virtual PC
 
 Guests can use a non-existing instruction `0f3f070b` to communicate with host, what you can do is then emit such instruction, VM will correctly interpret it but physical CPUs will throw an exception (which you can catch and jump over offending instruction). In this example we set `EBX` to a known value in the exception handler and then we can detect this scenario.
 
@@ -92,7 +94,7 @@ bool IsRunningInsideVpc()
 }
 ```
 
-# VirtualBox
+## VirtualBox
 
 To detect VirtualBox is extremely simple, you just need to check if a pseudo-device `\\.\VBoxMiniRdrDN` exists:
 
