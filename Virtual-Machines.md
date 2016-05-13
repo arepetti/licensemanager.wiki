@@ -3,7 +3,7 @@ Simplest check to detect you are running inside a virtual machine is to search f
 
 * In `Win32_BaseBoard` match`Name` against `(?i)(Hyper-V|Virtual Machine|Microsoft|VMware|VirtualBox|Parallels Virtual)`.
 * In `Win32_ComputerSystem` match `Model` and `Manufacturer` against `(?i)(Hyper-V|Virtual Machine|VMware|VirtualBox)`.
-* In `Win32_VideoController` match `Name` against `(?i)Hyper-V`
+* In `Win32_VideoController` match `Name` against `(?i)Hyper-V`.
 
 Alternative is much more complex (unless you want to go with _hacky tricks_ checking, for example, USB legacy support) because each host has its own technique to be detected. Here I post two common techniques used to detect Virtual PC and WMWare hosts.
 
