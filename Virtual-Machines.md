@@ -91,3 +91,23 @@ bool IsRunningInsideVpc()
     return flag;
 }
 ```
+
+# VirtualBox
+
+To detect VirtualBox is extremely simple, you just need to check if a pseudo-device `\\.\VBoxMiniRdrDN` exists:
+
+```C++
+bool IsRunningInsideVirtualBox()
+{
+    HANDLE handle = CreateFile("\\\\.\\VBoxMiniRdrDN", GENERIC_READ, FILE_SHARE_READ, 
+        NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+
+    if (handle != INVALID_HANDLE_VALUE)
+    {
+        CloseHandle(handle);
+        return true;
+    }
+
+    return false;
+}
+```
