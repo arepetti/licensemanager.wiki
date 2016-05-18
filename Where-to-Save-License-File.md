@@ -11,6 +11,6 @@ File. Pro: easy to do and IMO little bit more safe than Registry. Cons: easy to 
 **File**. If you're going with a file (it doesn't matter where it's located) you may consider to make crackers life (little bit) harder. Two solutions come to my mind now:
 
 **Alternate Data Streams**. File is attached to another file and they won't see it with just a search in Windows Explorer. Of course there are utilities to manage them but at least they have to explicitly search for it.
-**Hide it inside application data** (a bitmap, for example, using steganography). They just don't know it's license data, what's more safe? Problem is they can easy decompile your C# program to see what you do (read about [Code Obfuscation]).
+**Hide it inside application data** (a bitmap, for example, using steganography). They just don't know it's license data, what's more safe? Problem is they can easy decompile your C# program to see what you do (read about [Code Obfuscation](https://github.com/arepetti/licensemanager/wiki/Code-Obfuscation)).
 
 Probably many others (fantasy here is our master) but don't forget...crackers will find it (if they really want) so you have to balance your effort.
